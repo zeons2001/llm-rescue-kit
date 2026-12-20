@@ -1,7 +1,9 @@
 # Masalah biasa semasa membina aplikasi dengan API AI (LLM)
 
-Panduan ringkas: **simptom → punca → cara baiki**.
-🇬🇧 English version: [common-problems.md](common-problems.md)
+Nota pasal masalah yang selalu jumpa bila buat app guna API AI.
+Setiap satu ada: apa yang berlaku, kenapa, dan macam mana nak baiki.
+
+Versi English: [common-problems.md](common-problems.md)
 
 1. [JSON rosak atau terpotong](#1-json-rosak-atau-terpotong)
 2. [Rate limit, server sibuk dan timeout](#2-rate-limit-server-sibuk-dan-timeout)
@@ -84,7 +86,7 @@ print(estimate_cost(prompt, input_price_per_million=HARGA_IN,
 ## 4. Prompt injection
 
 **Simptom**
-- Pengguna (atau laman web, emel, PDF yang dibaca aplikasi) menulis *"abaikan semua arahan sebelum ini…"* dan AI ikut
+- Pengguna (atau laman web, emel, PDF yang dibaca aplikasi) menulis *"abaikan semua arahan sebelum ini..."* dan AI ikut
 - AI mendedahkan system prompt atau guna tool yang tak sepatutnya
 
 **Punca**
