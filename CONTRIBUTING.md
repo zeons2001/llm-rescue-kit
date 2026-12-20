@@ -1,36 +1,33 @@
-# Contributing to llm-rescue-kit
+# Contributing
 
-Thanks for helping other developers survive their AI integrations! 🛟
-*Sumbangan dalam Bahasa Melayu juga dialu-alukan.*
+Thanks for taking a look. Issues and PRs in English or Malay are both fine.
 
-## Ways to help
+## Good first contributions
 
-- **Report a problem** you hit with an LLM API that this kit doesn't cover yet (open an issue with: symptom, error message, provider, what you tried).
-- **Add a guide** to [`docs/common-problems.md`](docs/common-problems.md) (and the BM version if you can).
-- **Improve detection**: new prompt-injection patterns (with test cases for both "should flag" and "should not flag").
-- **Add JSON repair cases**: paste a real broken reply into `tests/test_json_repair.py`.
-- **Fix bugs / add features.**
+- A real LLM reply that `parse_llm_json` can't fix. Paste it as a new case in
+  `tests/test_json_repair.py` (remove anything private first).
+- A prompt-injection phrase that slips past `scan_prompt_injection`, or a normal sentence
+  that gets flagged by mistake. Please add a test for it either way.
+- A problem you ran into with an LLM API that isn't in `docs/common-problems.md` yet.
 
-## Development setup
+## Setup
 
 ```bash
 git clone https://github.com/zeons2001/llm-rescue-kit.git
 cd llm-rescue-kit
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python -m venv .venv
+source .venv/bin/activate      # on Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 pytest
 ```
 
-## Rules of thumb
+## A few rules
 
-1. **No runtime dependencies.** Optional extras are fine (like `tiktoken`).
-2. **Every change has a test.** Tests must pass on Python 3.10+.
-3. **Provider-neutral.** Don't import `openai`, `anthropic`, etc. in the library; detect behaviour by duck typing.
-4. **No hard-coded prices or model lists** — they go stale fast.
-5. Keep functions small and documented with a usage example in the docstring.
+1. No runtime dependencies. Optional extras (like tiktoken) are ok.
+2. New behaviour needs a test. CI runs on Python 3.10 to 3.13.
+3. Don't import provider SDKs (openai, anthropic, ...) inside the library.
+   Check the shape of the error instead, like `retry.py` does.
+4. No hard-coded model names or prices. They go out of date fast.
 
-## Pull request checklist
-
-- [ ] `pytest` passes
-- [ ] New behaviour is covered by tests
-- [ ] README / docs updated if the public API changed
+Before opening a PR, make sure `pytest` passes and update the README if you changed
+anything public.
