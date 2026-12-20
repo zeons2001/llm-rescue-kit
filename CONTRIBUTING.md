@@ -24,7 +24,7 @@ pytest
 ## Rules of thumb
 
 1. **No runtime dependencies.** Optional extras are fine (like `tiktoken`).
-2. **Every change has a test.** Tests must pass on Python 3.9+.
+2. **Every change has a test.** Tests must pass on Python 3.10+.
 3. **Provider-neutral.** Don't import `openai`, `anthropic`, etc. in the library; detect behaviour by duck typing.
 4. **No hard-coded prices or model lists** — they go stale fast.
 5. Keep functions small and documented with a usage example in the docstring.
