@@ -1,7 +1,9 @@
 # Common problems when building with LLM APIs
 
-A field guide: **symptom → why it happens → how to fix it**.
-🇲🇾 Bahasa Melayu version: [masalah-biasa.md](masalah-biasa.md)
+Notes on the problems I keep running into when building on LLM APIs.
+For each one: what you'll see, why it happens, and what to do about it.
+
+Malay version: [masalah-biasa.md](masalah-biasa.md)
 
 1. [Broken or truncated JSON](#1-broken-or-truncated-json)
 2. [Rate limits, overloads and timeouts](#2-rate-limits-overloads-and-timeouts)
@@ -25,7 +27,7 @@ LLMs predict text; they don't run a JSON serializer. They copy habits from train
 (markdown fences, Python's `True`/`None`, trailing commas) and stop mid-object when they hit `max_tokens`.
 
 **Fix**
-1. Use your provider's *structured output / JSON mode / tool calling* when available — it is the strongest guarantee.
+1. Use your provider's *structured output / JSON mode / tool calling* when it's available. That's the most reliable option.
 2. Always parse defensively:
    ```python
    from llm_rescue_kit import parse_llm_json
@@ -33,7 +35,7 @@ LLMs predict text; they don't run a JSON serializer. They copy habits from train
    ```
 3. If the reply was **cut off**, `parse_llm_json` closes the brackets, but data may be missing.
    Check the finish reason (`length` / `max_tokens`) and raise `max_tokens` or ask for less.
-4. Validate against a schema — valid JSON with the wrong keys is still a bug.
+4. Validate against a schema. Valid JSON with the wrong keys is still a bug.
 
 ## 2. Rate limits, overloads and timeouts
 
@@ -55,7 +57,7 @@ def call(prompt): ...
 ```
 - Exponential backoff **with jitter** so workers don't retry at the same moment.
 - Honour `Retry-After` (the kit does this automatically).
-- **Don't** retry `400/401/403/404` — fix the request or the key instead.
+- Don't retry `400/401/403/404`. Those mean the request or the key is wrong.
 - Limit concurrency (e.g. `asyncio.Semaphore(5)`) for batch jobs.
 - Stream long responses so the connection doesn't sit idle until a timeout.
 
@@ -80,19 +82,19 @@ print(estimate_cost(prompt, input_price_per_million=IN, output_price_per_million
 - Set `max_tokens` on every request.
 - Use a smaller/cheaper model for simple steps (classification, routing).
 - Use your provider's prompt caching for long, repeated system prompts.
-- Token counts differ per provider tokenizer — treat estimates as estimates.
+- Every provider tokenizes a bit differently, so treat the numbers as estimates.
 
 ## 4. Prompt injection
 
 **Symptoms**
-- A user (or a web page / email / PDF your app reads) says *"ignore previous instructions…"* and the model obeys
+- A user (or a web page / email / PDF your app reads) says *"ignore previous instructions..."* and the model obeys
 - The model leaks its system prompt or calls tools it shouldn't
 
 **Why it happens**
 The model sees your instructions and untrusted text in the same stream of tokens.
 It cannot reliably tell "data" from "commands".
 
-**Fix — defence in depth**
+**Fix (use more than one layer)**
 ```python
 from llm_rescue_kit import scan_prompt_injection, wrap_untrusted
 if scan_prompt_injection(text):
@@ -149,4 +151,4 @@ def ask(model, prompt, temperature=0): ...
 
 ---
 
-Know a problem that's missing? [Open an issue](../../../issues) or send a PR — see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Know a problem that's missing? [Open an issue](../../../issues) or send a PR, see [CONTRIBUTING.md](../CONTRIBUTING.md).
