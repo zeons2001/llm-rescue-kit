@@ -1,7 +1,7 @@
 # 🛟 llm-rescue-kit
 
 [![CI](https://github.com/zeons2001/llm-rescue-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/zeons2001/llm-rescue-kit/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 ![Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
